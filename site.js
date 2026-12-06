@@ -28,3 +28,13 @@ document.addEventListener('keydown',e=>{
 let startX;
 large.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
 large.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>55)show(index-Math.sign(d))});
+const cinema=byId('cinema'),player=cinema.querySelector('video'),reel=byId('bite').querySelector('video');
+document.querySelectorAll('.clip').forEach(a=>a.onclick=e=>{
+ if(!cinema.showModal||e.ctrlKey||e.metaKey)return;
+ e.preventDefault();reel.pause();
+ byId('caption').textContent=a.closest('.group').querySelector('h3').textContent+' · '+a.querySelector('span').textContent;
+ player.src=a.href;cinema.showModal();player.play().catch(()=>{});
+});
+byId('stop').onclick=()=>cinema.close();
+cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.load()};
+viewer.addEventListener('close',()=>large.removeAttribute('src'));
