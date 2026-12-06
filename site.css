@@ -17,7 +17,7 @@ header{height:64px;left:6%;width:88%}.brand{font-size:15px}#toggle{display:grid;
 /* Keep the opening portrait clear of both the masthead and the title. */
 [hidden]{display:none!important}
 .hero{overflow:hidden}
-.hero .cover{background:var(--bg) url("assets/hero.webp") 50% 29% / cover no-repeat}
+.hero .cover{background:var(--bg)}
 @media(min-width:801px){
   main{max-width:1560px}
   .hero{height:clamp(580px,52vw,810px)}
@@ -36,7 +36,7 @@ header{height:64px;left:6%;width:88%}.brand{font-size:15px}#toggle{display:grid;
 @media(max-width:800px){
   .hero{padding-top:min(99vw,565px)}
   .hero .cover,.hero:after{height:min(120vw,710px)}
-  .hero .cover{width:100%;max-width:none;left:0;object-position:left 30%;background-position:left 30%}
+  .hero .cover{width:100%;max-width:none;left:0;object-position:left 30%;}
   .hero:after{background:linear-gradient(#090f1485,transparent 25%,transparent 62%,var(--bg) 99%)}
   .hero{padding-bottom:44px}
   .hero .copy{margin-top:-4vw}
@@ -97,4 +97,14 @@ img,video,.photo,.clip{-webkit-touch-callout:none;user-select:none;-webkit-user-
   .explore{margin-top:0}
   .rail img{aspect-ratio:2.12}
   .watch:after{width:31px;height:31px;top:9px;left:9px}
+}
+
+.credits{margin:22px 0;display:grid;gap:10px;font-size:15px}
+.credits div{display:flex;gap:18px;align-items:baseline}
+.credits dt{color:var(--muted);min-width:65px}
+.credits dd,.credits .link{margin:0}
+@media(min-width:801px){
+  #headshots .browse{display:none}
+  #headshots .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;scroll-snap-type:none}
+  #headshots .photo{width:100%}
 }

@@ -73,6 +73,10 @@ for(const section of document.querySelectorAll('#headshots,.group:not(#topper)')
   function step(){return active.children[1].offsetLeft-active.children[0].offsetLeft}
   function move(n){active.scrollBy({left:n*step()})}
   function refresh(){
+    if(section.id==='headshots' && matchMedia('(min-width:801px)').matches){
+      controls.hidden=true;
+      return;
+    }
     const max=active.scrollWidth-active.clientWidth;
     const start=Math.round(active.scrollLeft/step());
     const end=Math.min(start+Math.round((active.clientWidth+16)/step()),active.children.length);
