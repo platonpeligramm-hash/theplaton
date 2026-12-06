@@ -6,15 +6,13 @@ document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)}
 let photos=[],index=0;
 function show(n){
   index=(n+photos.length)%photos.length;
-  const item=photos[index],src=item.href;
+  const item=photos[index],src=item.querySelector("img").src;
   large.src=src;large.alt=item.querySelector('img').alt;
   byId('counter').textContent=(index+1)+' / '+photos.length;
-  byId('save').href=src;
-  byId('save').download='Platon-Peligramm-'+item.closest('section').id+'-'+(index+1)+'.webp';
 }
-document.querySelectorAll('.gallery a').forEach(a=>a.onclick=e=>{
-  if(!viewer.showModal||e.metaKey||e.ctrlKey)return;
-  e.preventDefault();photos=[...a.parentNode.querySelectorAll('a')];show(photos.indexOf(a));viewer.showModal();
+document.querySelectorAll('.gallery .photo').forEach(a=>a.onclick=e=>{
+  if(!viewer.showModal)return;
+  e.preventDefault();photos=[...a.parentNode.querySelectorAll('.photo')];show(photos.indexOf(a));viewer.showModal();
 });
 byId('next').onclick=()=>show(index+1);
 byId('prev').onclick=()=>show(index-1);
@@ -30,11 +28,63 @@ large.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true
 large.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>55)show(index-Math.sign(d))});
 const cinema=byId('cinema'),player=cinema.querySelector('video'),reel=byId('bite').querySelector('video');
 document.querySelectorAll('.clip').forEach(a=>a.onclick=e=>{
- if(!cinema.showModal||e.ctrlKey||e.metaKey)return;
+ if(!cinema.showModal)return;
  e.preventDefault();reel.pause();
  byId('caption').textContent=a.closest('.group').querySelector('h3').textContent+' · '+a.querySelector('span').textContent;
- player.src=a.href;cinema.showModal();player.play().catch(()=>{});
+ player.src=a.dataset.src;cinema.showModal();player.play().catch(()=>{});
 });
 byId('stop').onclick=()=>cinema.close();
 cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.load()};
 viewer.addEventListener('close',()=>large.removeAttribute('src'));
+
+for (const event of ['dragstart','contextmenu']) {
+  document.addEventListener(event,e=>{
+    if (e.target.closest('img,video,.photo,.clip')) e.preventDefault();
+  });
+}
+for(const section of document.querySelectorAll('#headshots,.group:not(#topper)')){
+  const photos=section.querySelector('.gallery'), clips=section.querySelector('.clips');
+  const controls=document.createElement('div');
+  controls.className='browse';
+  const row=clips||photos;
+  row.before(controls);
+  let active=row;
+  function button(label,text,action) {
+    const b=document.createElement('button');
+    b.type='button';b.textContent=text;b.setAttribute('aria-label',label);
+    b.onclick=action;controls.append(b);return b;
+  }
+  if(clips&&photos){
+    photos.hidden=true;
+    controls.after(photos,clips);
+    for(const [label,list] of [['Clips',clips],['Photos',photos]]){
+      const b=button(label,label,()=>{
+        active.hidden=true;active=list;list.hidden=false;
+        controls.querySelectorAll('[aria-pressed]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+        refresh();
+      });
+      b.setAttribute('aria-pressed',String(active===list));
+    }
+  }
+  const count=document.createElement('span');
+  controls.append(count);
+  const back=button('Previous items','←',()=>move(-1));
+  const next=button('Next items','→',()=>move(1));
+  function step(){return active.children[1].offsetLeft-active.children[0].offsetLeft}
+  function move(n){active.scrollBy({left:n*step()})}
+  function refresh(){
+    const max=active.scrollWidth-active.clientWidth;
+    const start=Math.round(active.scrollLeft/step());
+    const end=Math.min(start+Math.round((active.clientWidth+16)/step()),active.children.length);
+    count.textContent=(end>start+1?(start+1)+'–'+end:end)+' / '+active.children.length;
+    back.disabled=active.scrollLeft<2;next.disabled=active.scrollLeft>=max-2;
+    back.hidden=next.hidden=count.hidden=max<2;
+    controls.hidden=max<2&&!(clips&&photos);
+  }
+  const observer=new ResizeObserver(refresh);
+  for(const list of [photos,clips].filter(Boolean)){
+    list.classList.add('strip');observer.observe(list);list.addEventListener('scroll',refresh);
+  }
+  refresh();
+}
+player.onloadedmetadata=()=>player.classList.toggle('portrait',player.videoHeight>player.videoWidth);

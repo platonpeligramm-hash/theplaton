@@ -13,3 +13,75 @@ header{height:64px;left:6%;width:88%}.brand{font-size:15px}#toggle{display:grid;
 .feature,.training{display:grid;grid-template-columns: minmax(250px,36%) 1fr;align-items:center;gap:6%}.feature{background:#10181f;padding:4%;border-radius:9px}.feature video{width:100%;max-height:620px;aspect-ratio:9/16;object-fit:contain;background:#050709;border-radius:6px}.feature h3{font-size:clamp(42px,5vw,80px);margin-top:15px}.feature .scenes{max-width:380px}.group{margin-top:57px}.group h3,.training h3{font-size:clamp(26px,2.6vw,42px)}.scenes{margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(20%,200px),1fr))}.scenes img{object-position:50% 35%;aspect-ratio:4/5}.group .scenes{grid-template-columns:repeat(4,1fr)}#topper .scenes{max-width:620px;grid-template-columns:1fr 1fr}.training .scenes{grid-template-columns:repeat(3,1fr)}.training .scenes img{aspect-ratio:2/3}.episode{display:inline-block;margin:20px 0 30px}.quotes blockquote{max-width:1000px;margin:35px auto 0;text-align:center}.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px;margin-top:20px}.clip{display:flex;align-items:center;background:#121c24;border-radius:6px;overflow:hidden;gap:13px;padding-right:14px;font-size:15px}.clip img{width:72px;height:74px;flex:none}.clip small{margin-left:auto;white-space:nowrap;color:var(--gold)}#cinema video{width:100%;display:block;max-height:76dvh;margin-bottom:15px;background:#000}#caption{color:var(--gold)}.rail a:nth-child(2) img{object-position:50% 34%}
 @media(max-width:950px){nav{gap:12px;font-size:14px}.feature,.training{gap:4%}.group .scenes{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.feature,.training{display:flex;flex-direction:column;align-items:stretch;gap:18px}.feature{padding:5%}.feature video{max-height:65vh}.feature h3{font-size:38px}.feature .scenes{grid-template-columns:1fr 1fr;max-width:none}.scenes{gap:9px}.group{margin-top:40px}.training .scenes{margin-top:0}.clip{font-size:14px}}
+
+/* Keep the opening portrait clear of both the masthead and the title. */
+[hidden]{display:none!important}
+.hero{overflow:hidden}
+.hero .cover{filter:brightness(1.09) contrast(1.04)}
+@media(min-width:801px){
+  main{max-width:1560px}
+  .hero{height:clamp(580px,52vw,810px)}
+  .hero .cover{width:55%;object-position:50% 29%}
+  .hero:after{background:linear-gradient(90deg,var(--bg) 45%,transparent 51%),linear-gradient(#090f14aa,transparent 25%,transparent 72%,var(--bg))}
+  h1{font-size:min(6.45vw,101px)}
+  .block,footer{width:min(87%,1120px);margin-inline:auto;padding-block:clamp(56px,5vw,84px)}
+  article{grid-template-columns:1.35fr 1fr 165px}
+  article>.link{justify-self:end}
+  .group{margin-top:74px;padding-top:46px;border-top:1px solid var(--line)}
+  .group>h3,#topper,.quotes>.label{text-align:center;justify-content:center}
+  #topper .scenes{margin:28px auto 0}
+  #topper .episode{margin-bottom:0}
+  .feature{max-width:960px;margin:auto;grid-template-columns:42% 1fr;gap:7%}
+}
+@media(max-width:800px){
+  .hero{padding-top:min(99vw,565px)}
+  .hero .cover,.hero:after{height:min(120vw,710px)}
+  .hero .cover{width:112%;max-width:none;left:0;object-position:left 41%}
+  .hero:after{background:linear-gradient(#090f1485,transparent 25%,transparent 62%,var(--bg) 99%)}
+  .hero{padding-bottom:44px}
+  .hero .copy{margin-top:-4vw}
+}
+img,video,.photo,.clip{-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
+.photo{padding:0;min-width:0;overflow:hidden;border-radius:6px}
+.photo img,.clip img{transition:transform .35s}
+@media(hover:hover){.photo:hover img,.clip:hover img{transform:scale(1.035)}}
+.training p+h3{margin-top:30px}
+.feature .scenes{grid-template-columns:repeat(2,1fr)}
+.browse{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px 0}
+.browse span{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto}
+.browse button{min-width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:21px}
+.browse [aria-pressed]{font-size:16px;border:0;border-radius:0;padding:0 2px;color:var(--muted);border-bottom:2px solid transparent}
+.browse [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.browse button:disabled{opacity:.35;cursor:default}
+.strip{display:flex;gap:18px;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain}
+.strip>*{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start}
+.strip>:focus-visible{outline-offset:-4px}
+.group .strip.gallery>*{flex-basis:calc((100% - 54px)/4)}
+.clip{display:grid;position:relative;isolation:isolate;aspect-ratio:4/5;padding:0;gap:0;text-align:left;align-items:end;color:white}
+.clip img,.clip:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.clip:after{content:"";background:linear-gradient(transparent 58%,#03070bf2);z-index:-1}
+.clip:before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid #ffffffad;background:#090f1488 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 3L21 12 6 21Z'/%3E%3C/svg%3E") center/23px no-repeat}
+.clip span{padding:18px 60px 18px 16px;font-size:17px}
+.clip small{position:absolute;right:16px;bottom:20px;font-size:14px}
+#training .clips{margin-top:26px}
+#training .clip{flex-basis:calc((100% - 18px)/2);aspect-ratio:16/9}
+#cinema{width:min(94vw,1180px)}
+#cinema:has(.portrait){width:min(95vw,calc(46dvh + 36px))}
+#cinema video{max-height:81dvh}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+@media(max-width:950px){
+  .strip>*,.group .strip.gallery>*{flex-basis:calc((100% - 18px)/2)}
+  .browse{gap:9px}
+}
+@media(max-width:650px){
+  .strip>*,#training .clip{flex-basis:100%}
+  .clip{max-height:57svh}
+  .clip span{font-size:15px}
+  .browse{gap:6px;margin:12px 0 18px}
+  .browse [aria-pressed]{font-size:14px}
+  .browse span{font-size:12px}
+  .group>h3{margin-bottom:16px}
+  #training .clip:before{width:44px;height:44px}
+  #training .clip span{padding:10px 54px 10px 12px}
+  #training .clip small{bottom:11px;right:12px}
+}
