@@ -23,16 +23,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://www.theplaton.com/#page","url":"https://www.theplaton.com/","name":"Platon Peligramm | Actor & Filmmaker, Demo Reels and Headshots","description":"Watch Platon Peligramm’s demo reel featuring Sticks, browse headshots and explore his roles in Bite Back, Stardust and Desert Palms. Find agency contacts.","inLanguage":"en-US","mainEntity":{"@id":"https://www.theplaton.com/#actor"},"hasPart":{"@id":"https://www.theplaton.com/they-are-watching/#page"}},{"@type":"Person","@id":"https://www.theplaton.com/#actor","name":"Platon Peligramm","url":"https://www.theplaton.com/","image":"https://www.theplaton.com/assets/platon-radio.webp","jobTitle":["Actor","Filmmaker"],"sameAs":["https://www.imdb.com/name/nm17588814/","https://www.instagram.com/platon_peligramm/","https://www.youtube.com/@PlatonPeligramm"]}]}</script>
 <link rel="stylesheet" href="site.css?v=8">
 <style>.actions .play::before{display:none}.quotes blockquote+blockquote{border-top:1px solid var(--line);padding-top:36px}.quotes blockquote{font-size:clamp(24px,2.4vw,39px)}.bio{gap:5%}.reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:32px;padding-bottom:36px;border-bottom:1px solid var(--line)}.reps>div{display:grid;justify-items:start;align-content:start;gap:12px}.reps h3{font-size:clamp(23px,2.4vw,38px);margin:0 0 6px}.reps h3 a:hover{color:var(--gold)}.reps span{color:var(--muted)}.reps .link{font:16px/1.5 Arial,sans-serif;letter-spacing:normal;text-transform:none;margin:0;overflow-wrap:anywhere}.direct{margin:32px 0 16px}#bite .credits dt{min-width:6.2em}
-.film-entry{display:flex;gap:18px;align-items:center}
-.film-cover{display:block;flex:0 0 31%}
-.film-cover img{height:auto;aspect-ratio:16/9;border-radius:5px}
 .social{flex-wrap:wrap}
 .social a{white-space:nowrap}
-@media(max-width:800px){
-  .film-entry{display:block}
-  .film-cover{max-width:460px}
-  .film-entry>div{margin-top:16px}
-}
+
 @media(max-width:420px){.social a:last-child{flex-basis:100%;margin:6px 0 0}}
 
 #reels h2{margin-top:0}
@@ -52,13 +45,23 @@
 @media(max-width:800px){.reel-grid{grid-template-columns:1fr 1fr;gap:12px}.reel-card:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}.reel-card{padding:12px}.reel-card:after{top:12px;right:12px}.reel-card:first-child:after{width:48px;height:48px;background-size:18px}}
 @media(max-width:600px){.reel-grid{grid-template-columns:1fr;gap:16px}.reel-card,.reel-card:first-child{padding:16px}.reel-info strong{font-size:26px}.reel-card:first-child strong{font-size:34px}.reel-card:before{background:linear-gradient(0deg,#020609f7,transparent 60%)}}
 @media(prefers-reduced-motion:reduce){.reel-card img{transition:none}}
+@media(min-width:801px){#nav{gap:clamp(10px,calc(5vw - 31px),42px);font-size:clamp(13px,1.32vw,15px);white-space:nowrap}}
+.original{display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:5%}
+.original img{height:auto;border-radius:5px}
+.original h2{margin:20px 0 12px;font-size:clamp(38px,4vw,68px)}
+.original p{line-height:1.55;margin-top:16px;text-wrap:pretty}
+.original .genre{color:var(--gold);margin:0}
+.original .story{color:var(--muted);font-size:clamp(17px,1.35vw,21px)}
+.film-actions{border-top:1px solid var(--line);margin-top:22px;padding-top:19px;display:flex;gap:15px 26px;flex-wrap:wrap}
+.film-actions .link{margin:0}
+@media(max-width:800px){.original{grid-template-columns:1fr;gap:26px}.original .label{letter-spacing:1px}.film-actions{font-size:15px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#films">Skip to films</a>
 <main id="top">
 <header><a class="brand" href="#top">THE PLATON</a><button type="button" id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
-<nav id="nav"><a href="#reels">Demo Reels</a><a href="#films">Films</a><a href="#set">Behind the Scenes</a><a href="#training">Training</a><a href="#headshots">Headshots</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
+<nav id="nav"><a href="#reels">Demo Reels</a><a href="#films">Films</a><a href="#set">Behind the Scenes</a><a href="#training">Training</a><a href="#headshots">Headshots</a><a href="resume/">Résumé</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
 <div class="hero"><img class="cover" fetchpriority="high" width="1086" height="1448" src="assets/platon-radio.webp" alt="Platon Peligramm beside a vintage radio in a beam of light">
 <div class="copy"><div class="label">Actor &amp; Filmmaker</div><h1>PLATON <br>PELIGRAMM</h1>
 <div class="actions"><a class="play" href="#reels">View work ↓</a><a class="more" href="#headshots">Headshots　↓</a></div></div></div>
@@ -84,6 +87,15 @@
 </button>
 </div>
 </section>
+<section class="block original" id="they-are-watching" aria-labelledby="original-title">
+<a href="they-are-watching/"><img src="assets/they-are-watching.webp" width="1600" height="900" loading="lazy" alt="They Are Watching — film poster"></a>
+<div><div class="label">A film by Platon Peligramm</div>
+<h2 id="original-title">They Are Watching</h2>
+<p class="genre">Sci-fi thriller　·　2026　·　6:55</p>
+<p class="story">Two friends find a website that knows too much about them. Then a drone appears outside the window.</p>
+<p>Written and directed by Platon Peligramm<br>Editing and sound by Platon Peligramm</p>
+<div class="film-actions"><a class="link" href="they-are-watching/">Explore the film →</a><a class="link" href="mailto:platon.peligramm@gmail.com?subject=They%20Are%20Watching%20%E2%80%94%20Screening%20request">Request a screening ↗</a></div></div>
+</section>
 <section class="block" id="films"><div class="label">On screen</div><h2>Selected work</h2>
 <article><div><h3>Bite Back</h3><p>Davey · Lead</p></div><div><b>Horror</b><p>Short film</p></div><a href="#bite" class="link">Makeup reel ↓</a></article>
 <article id="stardust"><div><h3>Stardust</h3><p>James</p></div><div><b>Short drama</b><p>Post-production</p></div><a class="link" href="https://www.imdb.com/title/tt41846524/" target="_blank" rel="noopener">IMDb ↗</a></article>
@@ -92,7 +104,6 @@
 <article><div><h3>USC School of Cinematic Arts</h3><p>One lead · Two supporting roles</p></div><div><b>Student films</b><p>Three productions</p></div><a class="link" href="#usc">Watch clips ↓</a></article>
 <article><div><h3>Vertical series</h3><p>Lead, supporting and day player roles</p></div><div><b>Short-form drama</b><p>Over two dozen projects</p></div><a class="link" href="#series">On set ↓</a></article>
 <article><div><h3>Topper Guild</h3><p>I Exposed the World’s Most EVIL Babysitter!</p></div><div><b>YouTube</b><p>Lead · 2025</p></div><a class="link" href="https://www.youtube.com/watch?v=m2LonY0Lr-I" target="_blank" rel="noopener">Full episode ↗</a></article>
-<article id="they-are-watching"><div class="film-entry"><a class="film-cover" href="they-are-watching/" aria-label="About They Are Watching"><img src="assets/they-are-watching.webp" alt="" loading="lazy" width="1600" height="900"></a><div><h3><a href="they-are-watching/">They Are Watching</a></h3><p>Writer · Director · Editor · Lead</p></div></div><div><b>Sci-fi thriller</b><p>Short film · 2026 · 6:55</p></div><a class="link" href="they-are-watching/">Film page →</a></article>
 </section>
 <section class="block" id="headshots"><div class="label">Portraits</div><h2>Headshots</h2><div class="gallery">
 <button type="button" class="photo"><img loading="lazy" src="assets/DSC07169.webp" alt="Platon in light denim against a charcoal background"></button>
@@ -154,7 +165,7 @@
 </div></div></section>
 <section class="block quotes" id="testimonials"><div class="label">Director testimonials</div><blockquote>“Platon’s range surpasses that of many actors I have worked with, even those two or three times his age. I would not hesitate to cast him in future projects.”<cite>Zach Finger · Writer &amp; Director, Stardust · USC · April 2026</cite></blockquote><blockquote>“His performance remained consistently unaffected and natural, while always staying connected to the character he was playing — a rare find.”<cite>Tara Johns · National Film Board of Canada · March 2026</cite></blockquote></section><section class="block bio" id="about"><div><div class="label">About</div><h2>Platon Peligramm</h2></div><div>
 <p>Platon is an actor and filmmaker. He plays Davey, the lead in the horror short <em>Bite Back</em>, James in <em>Stardust</em> and Cameron Reeves in <em>Desert Palms</em>.</p>
-<p>He wrote, directed, edited and starred in the sci-fi short <a href="they-are-watching/" style="color:var(--gold)"><em>They Are Watching</em></a>. He studies acting at DreamTraxx Academy with Frank Parrillo and Joseph Huebner.</p></div>
+<p>He handled the writing, direction, editing and sound for the sci-fi short <a href="they-are-watching/" style="color:var(--gold)"><em>They Are Watching</em></a>. He studies acting at DreamTraxx Academy with Frank Parrillo and Joseph Huebner.</p></div>
 </section>
 <footer id="contact"><div class="label">Contact</div><h2>Representation</h2>
 <div class="reps">
