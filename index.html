@@ -63,13 +63,25 @@
 #testimonials .mark{color:var(--gold);font:normal 64px/.85 var(--serif);height:40px}
 @media(max-width:760px){.director-cards{grid-template-columns:1fr;gap:14px}}
 </style>
+<style>
+.hero .fill-light{display:none;pointer-events:none}
+@supports (width:1cqw) and (mask-image:radial-gradient(white,transparent)){
+.hero{container-type:inline-size}
+.hero .fill-light{
+ display:block;--photo:55cqw;--anchor:29%;--left-y:calc(var(--anchor) + .138 * var(--photo));--right-y:calc(var(--anchor) + .131 * var(--photo));
+ filter:brightness(1.19) contrast(.87) saturate(.96);
+ mask-image:radial-gradient(ellipse 4.6% calc(.023 * var(--photo)) at 16.9% var(--left-y),#000 12%,transparent 100%),radial-gradient(ellipse 3.8% calc(.021 * var(--photo)) at 24.2% var(--right-y),#000 10%,transparent 100%);
+}
+@media(max-width:800px){.hero .fill-light{--photo:100cqw;--anchor:30%;--left-y:calc(30% + 12.47cqw);--right-y:calc(30% + 11.77cqw)}}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#films">Skip to films</a>
 <main id="top">
 <header><a class="brand" href="#top">THE PLATON</a><button type="button" id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
 <nav id="nav"><a href="#reels">Demo Reels</a><a href="#films">Films</a><a href="#set">Behind the Scenes</a><a href="#training">Training</a><a href="#headshots">Headshots</a><a href="resume/">Résumé</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
-<div class="hero"><img class="cover" fetchpriority="high" width="1086" height="1448" src="assets/platon-radio.webp" alt="Platon Peligramm beside a vintage radio in a beam of light">
+<div class="hero"><img class="cover" fetchpriority="high" width="1086" height="1448" src="assets/platon-radio.webp" alt="Platon Peligramm beside a vintage radio in a beam of light"><img class="cover fill-light" aria-hidden="true" fetchpriority="high" width="1086" height="1448" src="assets/platon-radio.webp" alt="">
 <div class="copy"><div class="label">Actor &amp; Filmmaker</div><h1>PLATON <br>PELIGRAMM</h1>
 <div class="actions"><a class="play" href="#reels">View work ↓</a><a class="more" href="#headshots">Headshots　↓</a></div></div></div>
 
