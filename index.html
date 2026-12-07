@@ -20,21 +20,56 @@
   .film-entry>div{margin-top:16px}
 }
 @media(max-width:420px){.social a:last-child{flex-basis:100%;margin:6px 0 0}}
+
+#reels h2{margin-top:0}
+.reel-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.reel-card{isolation:isolate;overflow:hidden;border-radius:7px;color:var(--ink);background:black;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;min-width:0;padding:16px 18px;aspect-ratio:16/9;width:100%}
+.reel-card:first-child{grid-row:span 2;aspect-ratio:auto;padding:clamp(20px,2.3vw,36px)}
+.reel-card img,.reel-card:before{position:absolute;inset:0;z-index:-2;object-position:50% 34%;transition:transform .4s}
+.reel-card:before{content:"";z-index:-1;background:linear-gradient(0deg,#020609ee,transparent 54%)}
+.reel-card:after{top:14px;right:14px;left:auto;transform:none;width:42px;height:42px;border-color:#ffffffb0}
+.reel-card:first-child:after{width:66px;height:66px;background-size:24px}
+.reel-info{display:grid;gap:4px;color:var(--gold);font-size:13px}
+.reel-info strong{font:normal clamp(21px,2vw,32px)/1.08 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.reel-card:first-child strong{font-size:clamp(36px,4vw,62px)}
+.runtime{font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(hover:hover){.reel-card:hover img{transform:scale(1.035)}.reel-card:hover:after{background-color:#000b;border-color:var(--gold)}}
+@media(min-width:801px) and (max-width:1100px){#nav{gap:clamp(10px,1.55vw,17px);font-size:14px}.reel-card:not(:first-child){padding:11px 14px}.reel-card:not(:first-child):after{top:10px;right:10px;width:35px;height:35px}}
+@media(max-width:800px){.reel-grid{grid-template-columns:1fr 1fr;gap:12px}.reel-card:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}.reel-card{padding:12px}.reel-card:after{top:12px;right:12px}.reel-card:first-child:after{width:48px;height:48px;background-size:18px}}
+@media(max-width:600px){.reel-grid{grid-template-columns:1fr;gap:16px}.reel-card,.reel-card:first-child{padding:16px}.reel-info strong{font-size:26px}.reel-card:first-child strong{font-size:34px}.reel-card:before{background:linear-gradient(0deg,#020609f7,transparent 60%)}}
+@media(prefers-reduced-motion:reduce){.reel-card img{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#films">Skip to films</a>
 <main id="top">
 <header><a class="brand" href="#top">THE PLATON</a><button type="button" id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
-<nav id="nav"><a href="#films">Films</a><a href="#set">Behind the Scenes</a><a href="#training">Training</a><a href="#headshots">Headshots</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
+<nav id="nav"><a href="#reels">Demo Reels</a><a href="#films">Films</a><a href="#set">Behind the Scenes</a><a href="#training">Training</a><a href="#headshots">Headshots</a><a href="#about">About</a><a href="#contact">Contact ↗</a></nav></header>
 <div class="hero"><img class="cover" fetchpriority="high" width="1086" height="1448" src="assets/platon-radio.webp" alt="Platon beside a vintage radio in a beam of light">
 <div class="copy"><div class="label">Actor &amp; Filmmaker</div><h1>PLATON<br>PELIGRAMM</h1>
-<div class="actions"><a class="play" href="#films">View work ↓</a><a class="more" href="#headshots">Headshots　↓</a></div></div></div>
+<div class="actions"><a class="play" href="#reels">View work ↓</a><a class="more" href="#headshots">Headshots　↓</a></div></div></div>
 
 <section class="explore"><div class="bar"><h2>Explore</h2><a href="#films">View work　↓</a></div>
 <div class="rail"><button type="button" class="watch" aria-label="Play Bite Back · Makeup reel" data-caption="Bite Back · Makeup reel" data-src="assets/bite-back.mp4"><img src="assets/slate.webp" alt="Platon with the Bite Back slate"><b>Bite Back</b><span>Davey · Lead · Behind the scenes</span></button>
 <button type="button" class="watch" aria-label="Play USC student films · Scene reel" data-caption="USC student films · Scene reel" data-src="assets/usc-0.mp4"><img src="assets/crew.webp" alt="On set at USC"><b>USC student films</b><span>Scenes　·　Behind the scenes</span></button>
 <a href="#headshots"><img src="assets/DSC07169.webp" alt="Platon in light denim"><b>Headshots</b><span>Portrait collection</span></a></div></section>
+<section class="block" id="reels" aria-labelledby="reel-title">
+<h2 id="reel-title">Demo Reels</h2>
+<div class="reel-grid">
+<button class="watch reel-card" type="button" data-src="assets/usc-0.mp4" data-caption="Sticks · USC · Lead" aria-label="Play Sticks — USC · Lead, 0:56">
+<img src="stills/sticks.webp" alt="" loading="lazy">
+<span class="reel-info"><strong>Sticks</strong><span>USC · Lead</span></span><span class="runtime">0:56</span>
+</button>
+<button class="watch reel-card" type="button" data-src="assets/workshop-1.mp4" data-caption="Duke Workshop · Scene study" aria-label="Play Duke Workshop — Scene study, 0:45">
+<img src="stills/workshop-1.webp" alt="" loading="lazy">
+<span class="reel-info"><strong>Duke Workshop</strong><span>Scene study</span></span><span class="runtime">0:45</span>
+</button>
+<button class="watch reel-card" type="button" data-src="assets/workshop-0.mp4" data-caption="Zathura · Acting class" aria-label="Play Zathura — Acting class, 1:30">
+<img src="stills/zathura.webp" alt="" loading="lazy">
+<span class="reel-info"><strong>Zathura</strong><span>Acting class</span></span><span class="runtime">1:30</span>
+</button>
+</div>
+</section>
 <section class="block" id="films"><div class="label">On screen</div><h2>Selected work</h2>
 <article><div><h3>Bite Back</h3><p>Davey · Lead</p></div><div><b>Horror</b><p>Short film</p></div><a href="#bite" class="link">Makeup reel ↓</a></article>
 <article id="stardust"><div><h3>Stardust</h3><p>James</p></div><div><b>Short drama</b><p>Post-production</p></div><a class="link" href="https://www.imdb.com/title/tt41846524/" target="_blank" rel="noopener">IMDb ↗</a></article>
